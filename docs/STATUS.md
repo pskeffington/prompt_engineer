@@ -1,6 +1,6 @@
 # Engineering status
 
-2026-12-05 — source inspected at baseline 935a5a2821fc7e8e8590cfb64842bfa97e62d50d. Cargo manifest, Rust CLI, Swift bridge and validation checklist exist. M01-P01 local macOS checks passed with the preinstalled Rust 1.99.1 toolchain selected explicitly; rustup could not sync the pinned toolchain because sandbox policy denied writes to its temp directory. GitHub Actions matrix added. Linux and remote CI evidence remain pending. No milestone accepted.
+2026-12-05 — source inspected at baseline 935a5a2821fc7e8e8590cfb64842bfa97e62d50d. Cargo manifest, Rust CLI, Swift bridge and validation checklist exist. M01-P01 local macOS checks passed with the preinstalled Rust 1.99.1 toolchain selected explicitly; rustup could not sync the pinned toolchain because sandbox policy denied writes to its temp directory. GitHub Actions settings permit only GitHub-owned and verified actions; workflow now uses a SHA-pinned GitHub-owned checkout action and no third-party actions. Linux and remote CI evidence remain pending. No milestone accepted.
 
 Active next pass: M01-P01 (READY). Owner role: Rust lead. Deliverable: reproducible locked build and CI matrix. Apple hardware gate M02-P02 remains pending, dependent on protocol and compatible hardware.
 
