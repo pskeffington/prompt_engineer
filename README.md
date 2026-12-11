@@ -1,6 +1,6 @@
 # Prompt Engineer
 
-Rust-first, offline-by-default LLM prompt compiler with an optional Apple Foundation Models bridge. Early scaffold; runtime and optimization effectiveness are not yet validated.
+Rust-first, offline-by-default LLM prompt compiler with an optional Apple Foundation Models bridge. The portable build and CI baseline are merged; runtime behavior and optimization effectiveness are not yet validated.
 
 ## Engineering navigation
 - [Gated roadmap](ROADMAP.md)
@@ -8,7 +8,7 @@ Rust-first, offline-by-default LLM prompt compiler with an optional Apple Founda
 - [Current status and evidence](docs/STATUS.md)
 - [Validation requirements](docs/VALIDATION.md)
 
-Next pass: M01-P01 — reproducible portable build and CI. Apple hardware validation follows the bounded backend protocol gate.
+Current pass: M01-P01 — implementation merged and CI passed on Linux and macOS; maintainer acceptance is pending. Next pass: M01-P02 — define the deterministic compiler contract and split the Rust library and CLI. Apple hardware validation follows the bounded backend protocol gate.
 
 ## Local development
 

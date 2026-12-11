@@ -3,12 +3,12 @@
 ## Objective
 Deliver a Rust-first, offline-by-default prompt compiler that improves downstream task completion without changing user intent, with optional Apple Foundation Models inference and a portable local backend. No optimization claim until measured against raw prompts.
 
-Baseline: fc689b96752c9f4591d69989d86247b1b9488745. Rust CLI and Swift bridge exist; no build or hardware acceptance evidence. Current wrapper duplicates query/refinement, trims whitespace, and has unbounded I/O and no timeout. The substring test is insufficient for semantic preservation.
+Baseline inspected at `fc689b96752c9f4591d69989d86247b1b9488745`; the current default branch also includes merged M01-P01 implementation `b2538f81b75be54d46553f95212da8c25f1e9bba`. Rust CLI and Swift bridge exist; runtime or hardware acceptance is not established. Earlier inspection found duplicated query/refinement, whitespace trimming, unbounded I/O and no timeout in the wrapper, and a substring test insufficient for semantic preservation. Reassess these findings against current source before implementation.
 
 ## Milestones and gates
 | ID | Outcome | Accountable role | Dependency | Status |
 |---|---|---|---|---|
-| M01 | Reproducible portable core | Rust lead | baseline | READY |
+| M01 | Reproducible portable core | Rust lead | baseline | IN PROGRESS — P01 merged; maintainer acceptance pending |
 | M02 | Bounded backend protocol and local Apple inference | Platform lead | M01 | NOT STARTED |
 | M03 | Intent-preserving compiler and target profiles | NLP lead | M02 protocol | NOT STARTED |
 | M04 | Reproducible optimization evaluation | Evaluation lead | M03 | NOT STARTED |
@@ -23,7 +23,7 @@ Each pass starts from current main and its listed prerequisites. Work on a scope
 
 | Pass | Entry | Implementation / deliverable | Exit gate |
 |---|---|---|---|
-| M01-P01 | baseline | Baseline build: inspect toolchains, format, fix real lint/build failures; Cargo.lock and Linux/macOS CI | cargo fmt --check; cargo clippy --locked --all-targets -- -D warnings; cargo test --locked; cargo build --locked --release on both OS; record logs |
+| M01-P01 | baseline | Baseline build: inspect toolchains, format, fix real lint/build failures; Cargo.lock and Linux/macOS CI | cargo fmt --check; cargo clippy --locked --all-targets -- -D warnings; cargo test --locked; cargo build --locked --release on both OS; record logs. **Merged; CI passed; maintainer acceptance pending.** |
 | M01-P02 | P01 | Split src/lib.rs, src/main.rs; deterministic compiler with explicit input/output contract; tests/fixtures | exact preservation of original query bytes in separate field, Unicode/empty/whitespace and invalid UTF-8 tests; stable output across repeated runs |
 | M02-P01 | M01 | src/backend/ protocol, typed errors, mock backend, subprocess supervision | bounded input/output, concurrent pipe draining, deadline, kill/reap, nonzero status, malformed output, unavailable helper tests; no shell interpolation |
 | M02-P02 | M02-P01 | apple/Bridge.swift and build script; availability and explicit backend selection; structured JSON exchange | compile with installed compatible SDK on Apple Silicon macOS 26+; real inference with network disabled, model unavailable/refusal/oversize cases, no silent cloud fallback; record OS/SDK/model availability |
